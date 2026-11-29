@@ -43,7 +43,39 @@
   >
     {{ displayName }}
   </strong>
-  <span [style.font-family]="messageFontFamily"> : {{ message }} </span>
+  <span [style.font-family]="messageFontFamily">
+    :
+    @if (fragments; as messageFragments) {
+      @for (fragment of messageFragments; track $index) {
+        @if (fragment.type === 'emote' || fragment.type === '7tv') {
+          <span class="emote-stack">
+            <img
+              class="emote"
+              [src]="
+                fragment.type === '7tv'
+                  ? 'https://cdn.7tv.app/emote/' + fragment.id + '/1x.webp'
+                  : 'https://static-cdn.jtvnw.net/emoticons/v2/' + fragment.id + '/default/dark/1.0'
+              "
+              [alt]="fragment.text"
+              [title]="fragment.text"
+            />
+            @for (overlay of fragment.overlays; track $index) {
+              <img
+                class="emote emote-overlay"
+                [src]="'https://cdn.7tv.app/emote/' + overlay.id + '/1x.webp'"
+                [alt]="overlay.text"
+                [title]="overlay.text"
+              />
+            }
+          </span>
+        } @else {
+          {{ fragment.text }}
+        }
+      }
+    } @else {
+      {{ message }}
+    }
+  </span>
   <img
     class="overlay-message__pirate-mark"
     src="assets/images/image.png"
