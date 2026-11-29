@@ -382,6 +382,17 @@ const CHAT_THEME_STYLES: Record<ChatTheme, ChatThemeStyle> = {
 export class OverlayMessageComponent {
   @Input() displayName = '';
   @Input() message = '';
+  @Input() fragments:
+    | (
+        | { type: 'text'; text: string }
+        | {
+            type: 'emote' | '7tv';
+            text: string;
+            id: string;
+            overlays?: { text: string; id: string }[];
+          }
+      )[]
+    | undefined;
   @Input() defaultUsernameColor: string | null = null;
   @Input() cosmetics: OverlayMessageCosmetics = {};
 
